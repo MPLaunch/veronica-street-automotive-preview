@@ -63,6 +63,8 @@ function shut(){if(p.hidden)return;p.hidden=true;if(back&&back.focus)back.focus(
 function open(){back=d.activeElement;p.hidden=false;seen();p.querySelector('.px').focus({preventScroll:true})}
 if(p){d.querySelectorAll('[data-why]').forEach(function(b){b.onclick=open});
 p.onclick=function(e){if(e.target===p||e.target.closest('[data-close],a'))shut()};
+/* the phone's Menu button puts the panel away first, or the menu would open behind it */
+var mb=d.querySelector('.burger');if(mb)mb.addEventListener('click',function(){if(!p.hidden){back=mb;shut()}});
 d.addEventListener('keydown',function(e){if(p.hidden)return;if(e.key==='Escape')shut();
 if(e.key==='Tab'){var f=p.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});
 /* opens by itself 5 seconds after the page loads, once a visit; waits while someone is typing or has the menu or the other box open; never for Google's speed test */
